@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Air Hockey 2 Player</title>
+    <style>
+      body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(#1e7c1e, #4caf50);
+            font-family: "Segoe UI", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        canvas {
+            display: block;
+            background: #339900;
+            border: 5px solid #fff;
+            box-shadow: 0 0 20px #000;
+        }
+
+        #gameHeader {
+            display: flex;
+            justify-content: space-between;
+            width: 800px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        #scoreBoard {
+            color: #fff;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        #pauseBtn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            font-size: 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #pauseBtn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        #pauseBtn:active {
+            transform: translateY(0);
+        }
+
+        #menu {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            z-index: 20;
+            text-align: center;
+        }
+
+        #menu h2 {
+            margin-bottom: 20px;
+        }
+
+        .team-select {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .team-select label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 300px;
+        }
+
+        #gameOver {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            z-index: 30;
+            text-align: center;
+        }
+
+        #winnerText {
+            font-size: 36px;
+            text-shadow: 3px 3px 6px #000;
+        }
+
+        #pauseScreen {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            z-index: 25;
+            font-size: 36px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        button {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background: linear-gradient(to bottom, #45a049, #3e8e41);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #startBtn {
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            padding: 15px 40px;
+            font-size: 20px;
+        }
+
+        #startBtn:hover {
+            background: linear-gradient(to bottom, #0b7dda, #0a68b5);
+        }
+
+        #restartBtn {
+            background: linear-gradient(to bottom, #ff9800, #e68a00);
+            padding: 15px 40px;
+            font-size: 20px;
+        }
+
+        #restartBtn:hover {
+            background: linear-gradient(to bottom, #e68a00, #cc7a00);
+        }
+
+        select {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+            font-size: 16px;
+            margin-left: 10px;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+     <div id="gameHeader">
+        <div id="scoreBoard">P1 : 0 | P2 : 0</div>
+        <button id="pauseBtn">⏸ Pause</button>
+    </div>
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+    <div id="menu">
+        <h2>Pilih Tim</h2>
+        <div class="team-select">
+            <label>P1:
+                <select id="logoSelect1"></select>
+            </label>
+            <label>P2:
+                <select id="logoSelect2"></select>
+            </label>
+        </div>
+        <button id="startBtn">Mulai Game</button>
+    </div>
+
+    <div id="gameOver">
+        <div id="winnerText"></div>
+        <button id="restartBtn">Main Lagi</button>
+    </div>
+
+    <div id="pauseScreen">
+        <div>GAME PAUSED</div>
+        <div style="font-size: 24px;">Click Resume to continue</div>
+        <button id="resumeBtn" style="font-size: 20px; padding: 12px 30px;">Resume</button>
+    </div>
+
+    <img id="imgBall" src="assets/Soccer Ball.png" hidden>
+    <script src="game.js"></script>
+</body>
+</html>
